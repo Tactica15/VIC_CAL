@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victoria 3 Planned Economy Calculator (Prototype)</title>
+  <style>
+    body {
+      background: #222;
+      color: #0f0;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px;
+    }
+    .terminal-box {
+      border: 2px solid #0f0;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      background: #111;
+    }
+    label, input, select {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input, select {
+      background: #222;
+      color: #0f0;
+      border: 1px solid #0f0;
+      padding: 5px;
+    }
+    .output {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      background: #222;
+      padding: 10px;
+      border: 1px solid #0f0;
+    }
+    button {
+      background: #0f0;
+      color: #222;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover {
+      background: #0c0;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal-box">
+    <h2>Victoria 3 Planned Economy Calculator</h2>
+    <form id="calcForm">
+      <label for="pops">Pops (workforce):</label>
+      <input type="number" id="pops" name="pops" min="0" required>
+
+      <label for="resources">Resources (raw materials):</label>
+      <input type="text" id="resources" name="resources" placeholder="e.g. Iron, Coal" required>
+
+      <label for="capacity">Construction Capacity:</label>
+      <input type="number" id="capacity" name="capacity" min="0" required>
+
+      <label for="timeframe">Timeframe (weeks):</label>
+      <input type="number" id="timeframe" name="timeframe" min="1" required>
+
+      <label for="buildings">Buildings (type and quantity):</label>
+      <input type="text" id="buildings" name="buildings" placeholder="e.g. Iron Mine x5" required>
+
+      <label for="method">Production/Construction Method:</label>
+      <input type="text" id="method" name="method" placeholder="e.g. Atmospheric Engine" required>
+
+      <button type="submit">Calculate</button>
+    </form>
+    <div class="output" id="output"></div>
+  </div>
+  <script>
+    document.getElementById('calcForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Collect input values
+      const pops = document.getElementById('pops').value;
+      const resources = document.getElementById('resources').value;
+      const capacity = document.getElementById('capacity').value;
+      const timeframe = document.getElementById('timeframe').value;
+      const buildings = document.getElementById('buildings').value;
+      const method = document.getElementById('method').value;
+      // Prototype output
+      let output = `--- Calculation Results ---\n`;
+      output += `Pops (workforce): ${pops}\n`;
+      output += `Resources: ${resources}\n`;
+      output += `Construction Capacity: ${capacity}\n`;
+      output += `Timeframe: ${timeframe} weeks\n`;
+      output += `Buildings: ${buildings}\n`;
+      output += `Production/Construction Method: ${method}\n`;
+      output += `\n[Calculation logic will be implemented in the next steps]\n`;
+      document.getElementById('output').textContent = output;
+    });
+  </script>
+</body>
+</html>
